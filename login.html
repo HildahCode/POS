@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irene Shopping Enterprise - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .welcome-section h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-section p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .server-status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .status-connected {
+            color: #90EE90;
+        }
+        
+        .status-disconnected {
+            color: #FFB6C1;
+        }
+        
+        .form-section {
+            flex: 1;
+            padding: 40px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: #2575fc;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #2575fc;
+            outline: none;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .links a {
+            color: #2575fc;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .form-toggle {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .form-toggle a {
+            color: #2575fc;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .form-toggle a:hover {
+            text-decoration: underline;
+        }
+        
+        #registerForm {
+            display: none;
+        }
+        
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .test-credentials {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Welcome to Irene Shopping Enterprise</h1>
+            <p>Your one-stop destination for quality products and exceptional service. Login to access your account and enjoy a seamless shopping experience.</p>
+            
+            <div class="server-status">
+                <strong>Backend Status:</strong> 
+                <span id="statusText" class="status-connected">JavaScript Simulation ✓</span>
+            </div>
+            
+            <div class="test-credentials">
+                <strong>Test Credentials:</strong><br>
+                Username: admin<br>
+                Password: password
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <div class="logo">
+                <h1>Irene Shopping</h1>
+                <p id="formTitle">Please login to your account</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required value="admin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required value="password">
+                </div>
+                
+                <button type="submit" class="btn" id="loginBtn">Login</button>
+                
+                <div class="links">
+                    <a id="forgotPassword">Forgot Password?</a>
+                    <a id="showRegister">Create Account</a>
+                </div>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn" id="registerBtn">Create Account</button>
+                
+                <div class="form-toggle">
+                    <p>Already have an account? <a id="showLogin">Login here</a></p>
+                </div>
+            </form>
+            
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script>
+        // Simulated Database
+        let users = [
+            { id: 1, username: 'admin', password: 'password', email: 'admin@ireneshopping.com', full_name: 'Administrator' }
+        ];
+
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const showRegisterLink = document.getElementById('showRegister');
+        const showLoginLink = document.getElementById('showLogin');
+        const messageDiv = document.getElementById('message');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const formTitle = document.getElementById('formTitle');
+
+        // Toggle between login and register forms
+        showRegisterLink.addEventListener('click', function() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            formTitle.textContent = 'Create a new account';
+            clearMessage();
+        });
+        
+        showLoginLink.addEventListener('click', function() {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            formTitle.textContent = 'Please login to your account';
+            clearMessage();
+        });
+        
+        // Login Form Handler
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Client-side validation
+            if (username.trim() === '' || password.trim() === '') {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Show loading state
+            setLoadingState(loginBtn, true, 'Logging in...');
+            
+            // Simulate API delay
+            setTimeout(() => {
+                // Check credentials against simulated database
+                const user = users.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    showMessage('Login successful! Welcome ' + user.full_name, 'success');
+                    // Store user data in localStorage
+                    localStorage.setItem('user', JSON.stringify(user));
+                    localStorage.setItem('isLoggedIn', 'true');
+                } else {
+                    showMessage('Invalid username or password', 'error');
+                }
+                
+                setLoadingState(loginBtn, false, 'Login');
+            }, 1000);
+        });
+        
+        // Register Form Handler
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('regFullName').value;
+            const email = document.getElementById('regEmail').value;
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            // Client-side validation
+            if (fullName.trim() === '' || email.trim() === '' || username.trim() === '' || password.trim() === '') {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            // Show loading state
+            setLoadingState(registerBtn, true, 'Creating Account...');
+            
+            // Simulate API delay
+            setTimeout(() => {
+                // Check if username already exists
+                const existingUser = users.find(u => u.username === username);
+                
+                if (existingUser) {
+                    showMessage('Username already exists', 'error');
+                } else {
+                    // Create new user
+                    const newUser = {
+                        id: users.length + 1,
+                        username: username,
+                        password: password,
+                        email: email,
+                        full_name: fullName
+                    };
+                    users.push(newUser);
+                    
+                    showMessage('Account created successfully! You can now login.', 'success');
+                    // Switch to login form after successful registration
+                    setTimeout(() => {
+                        registerForm.style.display = 'none';
+                        loginForm.style.display = 'block';
+                        formTitle.textContent = 'Please login to your account';
+                        registerForm.reset();
+                    }, 2000);
+                }
+                
+                setLoadingState(registerBtn, false, 'Create Account');
+            }, 1000);
+        });
+        
+        // Forgot Password Handler
+        document.getElementById('forgotPassword').addEventListener('click', function() {
+            showMessage('Please contact support at support@ireneshopping.com to reset your password.', 'error');
+        });
+        
+        // Utility Functions
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = 'message ' + type;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        function clearMessage() {
+            messageDiv.style.display = 'none';
+        }
+        
+        function setLoadingState(button, isLoading, loadingText = 'Loading...') {
+            if (isLoading) {
+                button.innerHTML = loadingText;
+                button.disabled = true;
+            } else {
+                button.innerHTML = button.id === 'loginBtn' ? 'Login' : 'Create Account';
+                button.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irene Shopping Enterprise POS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-header h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .product-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cart-item-info img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: none;
+            background: var(--secondary);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .remove-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background: #27ae60;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .payment-method {
+            background: var(--light);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .payment-method.active {
+            border-color: var(--success);
+            background: rgba(46, 204, 113, 0.1);
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .stat-card p {
+            color: #777;
+        }
+        
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .inventory-table th, .inventory-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .inventory-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .inventory-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .inventory-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .low-stock {
+            color: var(--danger);
+            font-weight: bold;
+        }
+        
+        .search-bar {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .search-bar button {
+            padding: 12px 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 450px;
+            max-width: 90%;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        .payment-details {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--warning);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 400px;
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--secondary);
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .sales-table th, .sales-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .sales-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .sales-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-controls select, .filter-controls input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .restock-modal-content {
+            width: 500px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cash-register"></i>
+                    <h1>Irene Shopping Enterprise POS</h1>
+                </div>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Sales+Manager&background=3498db&color=fff" alt="User">
+                    <span>Sales Manager</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search products...">
+            <button onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+            <button onclick="openSalesReportModal()" style="background: var(--primary);"><i class="fas fa-chart-bar"></i> Sales Report</button>
+        </div>
+
+        <div class="main-content">
+            <div class="left-column">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Categories</h2>
+                    </div>
+                    <div class="categories-list" id="categoriesList">
+                        <div class="category-item active" data-category="all">All Products</div>
+                        <div class="category-item" data-category="beverages">Beverages</div>
+                        <div class="category-item" data-category="snacks">Snacks</div>
+                        <div class="category-item" data-category="dairy">Dairy</div>
+                        <div class="category-item" data-category="bakery">Bakery</div>
+                        <div class="category-item" data-category="produce">Fruits & Vegetables</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Inventory Summary</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-boxes"></i>
+                            <h3 id="totalItems">142</h3>
+                            <p>Total Items</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3 id="lowStockItems">8</h3>
+                            <p>Low Stock</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-sync-alt"></i>
+                            <h3 id="toReorder">24</h3>
+                            <p>To Reorder</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-truck"></i>
+                            <h3 id="pendingOrders">5</h3>
+                            <p>Pending Orders</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-column">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Products</h2>
+                        <span id="productsCount">Showing 12 of 142</span>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Current Sale</h2>
+                        <span id="saleId">#12345</span>
+                    </div>
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be dynamically added here -->
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">Shs 0</span>
+                        </div>
+                    </div>
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="cash">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <p>Cash</p>
+                        </div>
+                        <div class="payment-method" data-method="mobile">
+                            <i class="fas fa-mobile-alt"></i>
+                            <p>Mobile Money</p>
+                        </div>
+                        <div class="payment-method" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <p>Card</p>
+                        </div>
+                        <div class="payment-method" data-method="transfer">
+                            <i class="fas fa-university"></i>
+                            <p>Bank Transfer</p>
+                        </div>
+                    </div>
+                    <button class="checkout-btn" id="checkoutBtn">Complete Sale</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Inventory Management</h2>
+                <button onclick="openAddProductModal()">Add New Item</button>
+                <button onclick="openRestockModal()" style="background: var(--warning);">Restock Items</button>
+            </div>
+            <table class="inventory-table" id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Cost</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Inventory items will be dynamically added here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Product</h2>
+                <button class="close-btn" onclick="closeModal('addProductModal')">&times;</button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory" required>
+                        <option value="beverages">Beverages</option>
+                        <option value="snacks">Snacks</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="bakery">Bakery</option>
+                        <option value="produce">Fruits & Vegetables</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price (Shs)</label>
+                    <input type="number" id="productPrice" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCost">Cost (Shs)</label>
+                    <input type="number" id="productCost" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="productStock">Stock Quantity</label>
+                    <input type="number" id="productStock" min="0" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addProductModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Restock Modal -->
+    <div class="modal" id="restockModal">
+        <div class="modal-content restock-modal-content">
+            <div class="modal-header">
+                <h2>Restock Products</h2>
+                <button class="close-btn" onclick="closeModal('restockModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="restockProduct">Select Product</label>
+                <select id="restockProduct" required>
+                    <!-- Products will be dynamically added here -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="restockQuantity">Quantity to Add</label>
+                <input type="number" id="restockQuantity" min="1" value="50" required>
+            </div>
+            <div class="form-group">
+                <label for="restockCost">Cost per Unit (Shs)</label>
+                <input type="number" id="restockCost" min="0" step="1" required>
+            </div>
+            <div class="form-buttons">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('restockModal')">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="restockProduct()">Add Stock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Sale</h2>
+                <button class="close-btn" onclick="closeModal('checkoutModal')">&times;</button>
+            </div>
+            <div id="checkoutSummary">
+                <!-- Checkout summary will be added here -->
+            </div>
+            
+            <!-- Payment Method Details -->
+            <div class="payment-details" id="cashDetails">
+                <h3>Cash Payment</h3>
+                <div class="form-group">
+                    <label for="amountTendered">Amount Tendered (Shs)</label>
+                    <input type="number" id="amountTendered" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="change">Change (Shs)</label>
+                    <input type="text" id="change" readonly>
+                </div>
+            </div>
+            
+            <div class="payment-details" id="mobileDetails">
+                <h3>Mobile Money Payment</h3>
+                <div class="form-group">
+                    <label for="phoneNumber">Customer Phone Number</label>
+                    <input type="text" id="phoneNumber" placeholder="e.g., 256712345678" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobileProvider">Mobile Money Provider</label>
+                    <select id="mobileProvider" required>
+                        <option value="mtn">MTN Mobile Money</option>
+                        <option value="airtel">Airtel Money</option>
+                        <option value="mpesa">M-Pesa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionId">Transaction ID (Optional)</label>
+                    <input type="text" id="transactionId" placeholder="Enter transaction ID if available">
+                </div>
+            </div>
+            
+            <div class="payment-details" id="cardDetails">
+                <h3>Card Payment</h3>
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="Enter card number" required>
+                </div>
+                <div class="form-group">
+                    <label for="cardType">Card Type</label>
+                    <select id="cardType" required>
+                        <option value="visa">Visa</option>
+                        <option value="mastercard">MasterCard</option>
+                        <option value="amex">American Express</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="approvalCode">Approval Code</label>
+                    <input type="text" id="approvalCode" placeholder="Enter approval code" required>
+                </div>
+            </div>
+            
+            <div class="payment-details" id="transferDetails">
+                <h3>Bank Transfer Payment</h3>
+                <div class="form-group">
+                    <label for="accountNumber">Customer Account Number</label>
+                    <input type="text" id="accountNumber" placeholder="Enter account number" required>
+                </div>
+                <div class="form-group">
+                    <label for="bankName">Bank Name</label>
+                    <input type="text" id="bankName" placeholder="Enter bank name" required>
+                </div>
+                <div class="form-group">
+                    <label for="referenceNumber">Reference Number</label>
+                    <input type="text" id="referenceNumber" placeholder="Enter reference number" required>
+                </div>
+            </div>
+            
+            <div class="form-buttons">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('checkoutModal')">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="finalizeSale()">Complete Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Report Modal -->
+    <div class="modal" id="salesReportModal">
+        <div class="modal-content" style="width: 90%; max-width: 1000px;">
+            <div class="modal-header">
+                <h2>Sales Report</h2>
+                <button class="close-btn" onclick="closeModal('salesReportModal')">&times;</button>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="daily">Daily Sales</div>
+                <div class="tab" data-tab="monthly">Monthly Sales</div>
+                <div class="tab" data-tab="yearly">Yearly Sales</div>
+            </div>
+            
+            <div class="filter-controls">
+                <select id="timePeriodFilter">
+                    <option value="today">Today</option>
+                    <option value="yesterday">Yesterday</option>
+                    <option value="last7">Last 7 Days</option>
+                    <option value="last30">Last 30 Days</option>
+                </select>
+                <input type="month" id="monthFilter">
+                <input type="number" id="yearFilter" min="2020" max="2030" value="2023">
+                <button onclick="loadSalesReport()" class="btn btn-primary">Apply Filter</button>
+            </div>
+            
+            <div class="tab-content active" id="dailyTab">
+                <h3>Daily Sales Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3 id="dailySalesCount">0</h3>
+                        <p>Total Sales</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3 id="dailyRevenue">Shs 0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-cube"></i>
+                        <h3 id="dailyItemsSold">0</h3>
+                        <p>Items Sold</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 id="dailyAvgSale">Shs 0</h3>
+                        <p>Average Sale</p>
+                    </div>
+                </div>
+                
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Sale ID</th>
+                            <th>Time</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Payment Method</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dailySalesTable">
+                        <!-- Daily sales will be added here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tab-content" id="monthlyTab">
+                <h3>Monthly Sales Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3 id="monthlySalesCount">0</h3>
+                        <p>Total Sales</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3 id="monthlyRevenue">Shs 0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-cube"></i>
+                        <h3 id="monthlyItemsSold">0</h3>
+                        <p>Items Sold</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 id="monthlyAvgSale">Shs 0</h3>
+                        <p>Average Sale</p>
+                    </div>
+                </div>
+                
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Sales Count</th>
+                            <th>Items Sold</th>
+                            <th>Total Revenue</th>
+                            <th>Average Sale</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monthlySalesTable">
+                        <!-- Monthly sales will be added here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="tab-content" id="yearlyTab">
+                <h3>Yearly Sales Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3 id="yearlySalesCount">0</h3>
+                        <p>Total Sales</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3 id="yearlyRevenue">Shs 0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-cube"></i>
+                        <h3 id="yearlyItemsSold">0</h3>
+                        <p>Items Sold</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 id="yearlyAvgSale">Shs 0</h3>
+                        <p>Average Sale</p>
+                    </div>
+                </div>
+                
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Sales Count</th>
+                            <th>Items Sold</th>
+                            <th>Total Revenue</th>
+                            <th>Average Sale</th>
+                        </tr>
+                    </thead>
+                    <tbody id="yearlySalesTable">
+                        <!-- Yearly sales will be added here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let products = [];
+        let cart = [];
+        let currentCategory = 'all';
+        let paymentMethod = 'cash';
+        let saleCounter = 12345;
+        let salesHistory = [];
+        let lowStockNotificationShown = false;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load products and sales history from local storage
+            loadDataFromStorage();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Initialize sample data if needed
+            if (products.length === 0) {
+                initializeSampleData();
+            }
+            
+            // Check for low stock and show notification
+            checkLowStock();
+        });
+
+        // Load data from local storage
+        function loadDataFromStorage() {
+            // Load products
+            const storedProducts = localStorage.getItem('irenePosProducts');
+            if (storedProducts) {
+                products = JSON.parse(storedProducts);
+            }
+            
+            // Load sales history
+            const storedSales = localStorage.getItem('irenePosSales');
+            if (storedSales) {
+                salesHistory = JSON.parse(storedSales);
+                // Update sale counter based on existing sales
+                if (salesHistory.length > 0) {
+                    saleCounter = Math.max(...salesHistory.map(sale => sale.id)) + 1;
+                }
+            }
+            
+            // Update sale ID display
+            document.getElementById('saleId').textContent = `#${saleCounter}`;
+        }
+
+        // Save data to local storage
+        function saveDataToStorage() {
+            localStorage.setItem('irenePosProducts', JSON.stringify(products));
+            localStorage.setItem('irenePosSales', JSON.stringify(salesHistory));
+        }
+
+        // Initialize sample data
+        function initializeSampleData() {
+            // Removed soda drinks from sample data
+            products = [
+                { id: 1, name: "Whole Wheat Bread", price: 4500, cost: 2500, category: "bakery", stock: 24 },
+                { id: 2, name: "Fresh Milk", price: 3200, cost: 1800, category: "dairy", stock: 18 },
+                { id: 3, name: "Potato Chips", price: 2500, cost: 1500, category: "snacks", stock: 32 },
+                { id: 4, name: "Mineral Water", price: 1500, cost: 800, category: "beverages", stock: 56 },
+                { id: 5, name: "Red Apples", price: 12000, cost: 7000, category: "produce", stock: 15 },
+                { id: 6, name: "Orange Juice", price: 6000, cost: 3500, category: "beverages", stock: 22 },
+                { id: 7, name: "Greek Yogurt", price: 4500, cost: 2500, category: "dairy", stock: 17 },
+                { id: 8, name: "Chocolate Bar", price: 3000, cost: 1800, category: "snacks", stock: 42 }
+            ];
+            saveDataToStorage();
+            renderProducts();
+            renderInventoryTable();
+            updateStats();
+        }
+
+        // Check for low stock items and show notification
+        function checkLowStock() {
+            const lowStockProducts = products.filter(product => product.stock < 10);
+            
+            if (lowStockProducts.length > 0 && !lowStockNotificationShown) {
+                showNotification(
+                    `Low stock alert! ${lowStockProducts.length} product(s) are running low. Please restock.`,
+                    'warning'
+                );
+                lowStockNotificationShown = true;
+            }
+            
+            return lowStockProducts;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'warning' ? 'exclamation-triangle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button class="notification-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Category selection
+            const categoryItems = document.querySelectorAll('.category-item');
+            categoryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    categoryItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.getAttribute('data-category');
+                    renderProducts();
+                });
+            });
+            
+            // Payment method selection
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    paymentMethod = this.getAttribute('data-method');
+                    
+                    // Update payment details in checkout modal if it's open
+                    updatePaymentDetails();
+                });
+            });
+            
+            // Checkout button
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                if (cart.length > 0) {
+                    openCheckoutModal();
+                } else {
+                    alert('Your cart is empty. Add products before checkout.');
+                }
+            });
+            
+            // Add product form submission
+            document.getElementById('addProductForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addNewProduct();
+            });
+            
+            // Amount tendered calculation
+            document.getElementById('amountTendered').addEventListener('input', calculateChange);
+            
+            // Sales report tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${tabName}Tab`).classList.add('active');
+                    
+                    // Load data for the selected tab
+                    loadSalesReport();
+                });
+            });
+            
+            // Set current month and year in filters
+            const now = new Date();
+            document.getElementById('monthFilter').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            document.getElementById('yearFilter').value = now.getFullYear();
+        }
+
+        // Update payment details in checkout modal
+        function updatePaymentDetails() {
+            // Hide all payment details first
+            document.getElementById('cashDetails').style.display = 'none';
+            document.getElementById('mobileDetails').style.display = 'none';
+            document.getElementById('cardDetails').style.display = 'none';
+            document.getElementById('transferDetails').style.display = 'none';
+            
+            // Show the relevant payment details
+            if (paymentMethod === 'cash') {
+                document.getElementById('cashDetails').style.display = 'block';
+            } else if (paymentMethod === 'mobile') {
+                document.getElementById('mobileDetails').style.display = 'block';
+            } else if (paymentMethod === 'card') {
+                document.getElementById('cardDetails').style.display = 'block';
+            } else if (paymentMethod === 'transfer') {
+                document.getElementById('transferDetails').style.display = 'block';
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalItems = products.length;
+            const lowStockItems = products.filter(product => product.stock < 10).length;
+            const toReorder = products.filter(product => product.stock < 15).length;
+            const pendingOrders = 5; // This would come from an API in a real app
+            
+            document.getElementById('totalItems').textContent = totalItems;
+            document.getElementById('lowStockItems').textContent = lowStockItems;
+            document.getElementById('toReorder').textContent = toReorder;
+            document.getElementById('pendingOrders').textContent = pendingOrders;
+            
+            saveDataToStorage();
+        }
+
+        // Render products based on current category
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = '';
+            
+            const filteredProducts = currentCategory === 'all' 
+                ? products 
+                : products.filter(product => product.category === currentCategory);
+            
+            document.getElementById('productsCount').textContent = `Showing ${filteredProducts.length} of ${products.length}`;
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="https://via.placeholder.com/60?text=${product.name.substring(0, 5)}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p>Shs ${product.price.toLocaleString()}</p>
+                    ${product.stock < 10 ? '<p class="low-stock">Low Stock</p>' : ''}
+                `;
+                
+                productCard.addEventListener('click', () => addToCart(product));
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Render inventory table
+        function renderInventoryTable() {
+            const inventoryTable = document.getElementById('inventoryTable').querySelector('tbody');
+            inventoryTable.innerHTML = '';
+            
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>P${product.id.toString().padStart(3, '0')}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</td>
+                    <td>Shs ${product.price.toLocaleString()}</td>
+                    <td>Shs ${product.cost.toLocaleString()}</td>
+                    <td class="${product.stock < 10 ? 'low-stock' : ''}">${product.stock}</td>
+                    <td class="${product.stock < 10 ? 'low-stock' : ''}">${product.stock < 10 ? 'Low Stock' : 'In Stock'}</td>
+                    <td>
+                        <button onclick="editProduct(${product.id})">Edit</button>
+                        <button onclick="openRestockModal(${product.id})">Restock</button>
+                    </td>
+                `;
+                inventoryTable.appendChild(row);
+            });
+        }
+
+        // Add product to cart
+        function addToCart(product) {
+            const existingItem = cart.find(item => item.product.id === product.id);
+            
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity++;
+                } else {
+                    alert(`Cannot add more ${product.name}. Only ${product.stock} available in stock.`);
+                }
+            } else {
+                if (product.stock > 0) {
+                    cart.push({ product, quantity: 1 });
+                } else {
+                    alert(`Sorry, ${product.name} is out of stock.`);
+                }
+            }
+            
+            updateCart();
+        }
+
+        // Update cart display
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            
+            let total = 0;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    const itemTotal = item.product.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <img src="https://via.placeholder.com/40?text=${item.product.name.substring(0, 5)}" alt="${item.product.name}">
+                            <div>
+                                <h4>${item.product.name}</h4>
+                                <p>Shs ${item.product.price.toLocaleString()} × ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(${index})">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="increaseQuantity(${index})">+</button>
+                            <button class="remove-btn" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+            }
+            
+            document.getElementById('total').textContent = `Shs ${total.toLocaleString()}`;
+        }
+
+        // Increase item quantity
+        function increaseQuantity(index) {
+            const item = cart[index];
+            if (item.quantity < item.product.stock) {
+                item.quantity++;
+                updateCart();
+            } else {
+                alert(`Cannot add more ${item.product.name}. Only ${item.product.stock} available in stock.`);
+            }
+        }
+
+        // Decrease item quantity
+        function decreaseQuantity(index) {
+            const item = cart[index];
+            if (item.quantity > 1) {
+                item.quantity--;
+            } else {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        // Remove item from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Open checkout modal
+        function openCheckoutModal() {
+            const checkoutModal = document.getElementById('checkoutModal');
+            const checkoutSummary = document.getElementById('checkoutSummary');
+            
+            let summaryHTML = '<h3>Order Summary</h3>';
+            cart.forEach(item => {
+                summaryHTML += `<p>${item.product.name} × ${item.quantity} - Shs ${(item.product.price * item.quantity).toLocaleString()}</p>`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            
+            summaryHTML += `
+                <p><strong>Total: Shs ${total.toLocaleString()}</strong></p>
+            `;
+            
+            checkoutSummary.innerHTML = summaryHTML;
+            
+            // Reset all payment fields
+            document.getElementById('amountTendered').value = '';
+            document.getElementById('change').value = 'Shs 0';
+            document.getElementById('phoneNumber').value = '';
+            document.getElementById('transactionId').value = '';
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('approvalCode').value = '';
+            document.getElementById('accountNumber').value = '';
+            document.getElementById('bankName').value = '';
+            document.getElementById('referenceNumber').value = '';
+            
+            // Update payment details based on current payment method
+            updatePaymentDetails();
+            
+            checkoutModal.style.display = 'flex';
+        }
+
+        // Calculate change
+        function calculateChange() {
+            const amountTendered = parseFloat(document.getElementById('amountTendered').value) || 0;
+            const total = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            
+            if (amountTendered >= total) {
+                const change = amountTendered - total;
+                document.getElementById('change').value = `Shs ${change.toLocaleString()}`;
+            } else {
+                document.getElementById('change').value = 'Shs 0';
+            }
+        }
+
+        // Finalize sale
+        function finalizeSale() {
+            const total = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            let paymentDetails = {};
+            
+            // Validate payment details based on payment method
+            if (paymentMethod === 'cash') {
+                const amountTendered = parseFloat(document.getElementById('amountTendered').value) || 0;
+                
+                if (amountTendered < total) {
+                    alert(`Amount tendered is insufficient. Total is Shs ${total.toLocaleString()}.`);
+                    return;
+                }
+                
+                paymentDetails = {
+                    method: 'cash',
+                    amountTendered: amountTendered,
+                    change: amountTendered - total
+                };
+            } 
+            else if (paymentMethod === 'mobile') {
+                const phoneNumber = document.getElementById('phoneNumber').value.trim();
+                const mobileProvider = document.getElementById('mobileProvider').value;
+                const transactionId = document.getElementById('transactionId').value.trim();
+                
+                if (!phoneNumber) {
+                    alert('Please enter customer phone number for mobile money payment.');
+                    return;
+                }
+                
+                paymentDetails = {
+                    method: 'mobile',
+                    phoneNumber: phoneNumber,
+                    provider: mobileProvider,
+                    transactionId: transactionId || 'N/A'
+                };
+            }
+            else if (paymentMethod === 'card') {
+                const cardNumber = document.getElementById('cardNumber').value.trim();
+                const cardType = document.getElementById('cardType').value;
+                const approvalCode = document.getElementById('approvalCode').value.trim();
+                
+                if (!cardNumber || !approvalCode) {
+                    alert('Please enter all required card payment details.');
+                    return;
+                }
+                
+                paymentDetails = {
+                    method: 'card',
+                    cardNumber: cardNumber,
+                    cardType: cardType,
+                    approvalCode: approvalCode
+                };
+            }
+            else if (paymentMethod === 'transfer') {
+                const accountNumber = document.getElementById('accountNumber').value.trim();
+                const bankName = document.getElementById('bankName').value.trim();
+                const referenceNumber = document.getElementById('referenceNumber').value.trim();
+                
+                if (!accountNumber || !bankName || !referenceNumber) {
+                    alert('Please enter all required bank transfer details.');
+                    return;
+                }
+                
+                paymentDetails = {
+                    method: 'transfer',
+                    accountNumber: accountNumber,
+                    bankName: bankName,
+                    referenceNumber: referenceNumber
+                };
+            }
+            
+            // Update product stock
+            cart.forEach(item => {
+                const product = products.find(p => p.id === item.product.id);
+                if (product) {
+                    product.stock -= item.quantity;
+                }
+            });
+            
+            // Create sale record
+            const saleRecord = {
+                id: saleCounter,
+                date: new Date().toISOString(),
+                items: cart.map(item => ({
+                    id: item.product.id,
+                    name: item.product.name,
+                    quantity: item.quantity,
+                    price: item.product.price
+                })),
+                total: total,
+                payment: paymentDetails
+            };
+            
+            // Add to sales history
+            salesHistory.push(saleRecord);
+            
+            // Save to local storage
+            saveDataToStorage();
+            
+            // Show success message with receipt details
+            let receiptMessage = `Sale completed successfully!\n\n`;
+            receiptMessage += `Receipt #${saleCounter}\n`;
+            receiptMessage += `Date: ${new Date().toLocaleString()}\n\n`;
+            
+            cart.forEach(item => {
+                receiptMessage += `${item.product.name} × ${item.quantity} - Shs ${(item.product.price * item.quantity).toLocaleString()}\n`;
+            });
+            
+            receiptMessage += `\nTotal: Shs ${total.toLocaleString()}\n`;
+            receiptMessage += `Payment Method: ${paymentMethod.toUpperCase()}\n`;
+            
+            if (paymentMethod === 'cash') {
+                receiptMessage += `Amount Tendered: Shs ${paymentDetails.amountTendered.toLocaleString()}\n`;
+                receiptMessage += `Change: Shs ${paymentDetails.change.toLocaleString()}\n`;
+            } else if (paymentMethod === 'mobile') {
+                receiptMessage += `Phone: ${paymentDetails.phoneNumber}\n`;
+                receiptMessage += `Provider: ${paymentDetails.provider}\n`;
+                receiptMessage += `Transaction ID: ${paymentDetails.transactionId}\n`;
+            } else if (paymentMethod === 'card') {
+                receiptMessage += `Card: ${paymentDetails.cardType} (${paymentDetails.cardNumber})\n`;
+                receiptMessage += `Approval: ${paymentDetails.approvalCode}\n`;
+            } else if (paymentMethod === 'transfer') {
+                receiptMessage += `Account: ${paymentDetails.accountNumber}\n`;
+                receiptMessage += `Bank: ${paymentDetails.bankName}\n`;
+                receiptMessage += `Reference: ${paymentDetails.referenceNumber}\n`;
+            }
+            
+            alert(receiptMessage);
+            
+            // Reset cart
+            cart = [];
+            updateCart();
+            
+            // Refresh products and inventory
+            renderProducts();
+            renderInventoryTable();
+            updateStats();
+            
+            // Check for low stock after sale
+            checkLowStock();
+            
+            // Update sale ID
+            saleCounter++;
+            document.getElementById('saleId').textContent = `#${saleCounter}`;
+            
+            // Close modal
+            closeModal('checkoutModal');
+        }
+
+        // Open add product modal
+        function openAddProductModal() {
+            document.getElementById('addProductModal').style.display = 'flex';
+        }
+
+        // Add new product
+        function addNewProduct() {
+            const name = document.getElementById('productName').value;
+            const category = document.getElementById('productCategory').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const cost = parseInt(document.getElementById('productCost').value);
+            const stock = parseInt(document.getElementById('productStock').value);
+            
+            // Create new product
+            const newProduct = {
+                id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                name,
+                category,
+                price,
+                cost,
+                stock
+            };
+            
+            // Add to products array
+            products.push(newProduct);
+            
+            // Save to local storage
+            saveDataToStorage();
+            
+            // Show success message
+            showNotification('Product added successfully!', 'success');
+            
+            // Reset form
+            document.getElementById('addProductForm').reset();
+            
+            // Close modal
+            closeModal('addProductModal');
+            
+            // Refresh products and inventory
+            renderProducts();
+            renderInventoryTable();
+            updateStats();
+        }
+
+        // Edit product
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                const newPrice = prompt(`Enter new price for ${product.name}:`, product.price);
+                if (newPrice !== null && !isNaN(newPrice) && newPrice > 0) {
+                    product.price = parseInt(newPrice);
+                    saveDataToStorage();
+                    renderProducts();
+                    renderInventoryTable();
+                    showNotification('Product updated successfully!', 'success');
+                } else if (newPrice !== null) {
+                    alert('Please enter a valid price.');
+                }
+            }
+        }
+
+        // Open restock modal
+        function openRestockModal(productId = null) {
+            const restockModal = document.getElementById('restockModal');
+            const restockProductSelect = document.getElementById('restockProduct');
+            
+            // Clear existing options
+            restockProductSelect.innerHTML = '';
+            
+            // Add products to select
+            products.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = `${product.name} (Current stock: ${product.stock})`;
+                if (productId && product.id === productId) {
+                    option.selected = true;
+                }
+                restockProductSelect.appendChild(option);
+            });
+            
+            // Set default cost if a product is selected
+            if (productId) {
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    document.getElementById('restockCost').value = product.cost;
+                }
+            } else if (products.length > 0) {
+                const firstProduct = products[0];
+                document.getElementById('restockCost').value = firstProduct.cost;
+            }
+            
+            restockModal.style.display = 'flex';
+        }
+
+        // Restock product
+        function restockProduct() {
+            const productId = parseInt(document.getElementById('restockProduct').value);
+            const quantity = parseInt(document.getElementById('restockQuantity').value);
+            const cost = parseInt(document.getElementById('restockCost').value);
+            
+            if (!productId || isNaN(quantity) || quantity < 1 || isNaN(cost) || cost < 0) {
+                alert('Please enter valid restock details.');
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                // Update product stock and cost
+                product.stock += quantity;
+                product.cost = cost; // Update cost to the new restock cost
+                
+                // Save to local storage
+                saveDataToStorage();
+                
+                // Show success message
+                showNotification(`Added ${quantity} units to ${product.name}. Stock updated successfully!`, 'success');
+                
+                // Close modal
+                closeModal('restockModal');
+                
+                // Refresh products and inventory
+                renderProducts();
+                renderInventoryTable();
+                updateStats();
+                
+                // Reset low stock notification flag if stock is no longer low
+                if (product.stock >= 10) {
+                    lowStockNotificationShown = false;
+                }
+            } else {
+                alert('Product not found. Please try again.');
+            }
+        }
+
+        // Search products
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm) {
+                const filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm)
+                );
+                
+                // Temporarily display only filtered products
+                const productsGrid = document.getElementById('productsGrid');
+                productsGrid.innerHTML = '';
+                
+                document.getElementById('productsCount').textContent = `Showing ${filteredProducts.length} of ${products.length}`;
+                
+                filteredProducts.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <img src="https://via.placeholder.com/60?text=${product.name.substring(0, 5)}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>Shs ${product.price.toLocaleString()}</p>
+                        ${product.stock < 10 ? '<p class="low-stock">Low Stock</p>' : ''}
+                    `;
+                    
+                    productCard.addEventListener('click', () => addToCart(product));
+                    productsGrid.appendChild(productCard);
+                });
+            } else {
+                renderProducts();
+            }
+        }
+
+        // Open sales report modal
+        function openSalesReportModal() {
+            const salesReportModal = document.getElementById('salesReportModal');
+            salesReportModal.style.display = 'flex';
+            
+            // Load sales report data
+            loadSalesReport();
+        }
+
+        // Load sales report data
+        function loadSalesReport() {
+            const now = new Date();
+            const timePeriod = document.getElementById('timePeriodFilter').value;
+            const monthFilter = document.getElementById('monthFilter').value;
+            const yearFilter = parseInt(document.getElementById('yearFilter').value);
+            
+            // Filter sales based on selected time period
+            let filteredSales = [];
+            
+            if (timePeriod === 'today') {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                filteredSales = salesHistory.filter(sale => {
+                    const saleDate = new Date(sale.date);
+                    return saleDate >= today;
+                });
+            } else if (timePeriod === 'yesterday') {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                yesterday.setHours(0, 0, 0, 0);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                filteredSales = salesHistory.filter(sale => {
+                    const saleDate = new Date(sale.date);
+                    return saleDate >= yesterday && saleDate < today;
+                });
+            } else if (timePeriod === 'last7') {
+                const last7Days = new Date();
+                last7Days.setDate(last7Days.getDate() - 7);
+                filteredSales = salesHistory.filter(sale => {
+                    const saleDate = new Date(sale.date);
+                    return saleDate >= last7Days;
+                });
+            } else if (timePeriod === 'last30') {
+                const last30Days = new Date();
+                last30Days.setDate(last30Days.getDate() - 30);
+                filteredSales = salesHistory.filter(sale => {
+                    const saleDate = new Date(sale.date);
+                    return saleDate >= last30Days;
+                });
+            }
+            
+            // Calculate daily sales statistics
+            const dailySalesCount = filteredSales.length;
+            const dailyRevenue = filteredSales.reduce((sum, sale) => sum + sale.total, 0);
+            const dailyItemsSold = filteredSales.reduce((sum, sale) => 
+                sum + sale.items.reduce((itemSum, item) => itemSum + item.quantity, 0), 0);
+            const dailyAvgSale = dailySalesCount > 0 ? dailyRevenue / dailySalesCount : 0;
+            
+            document.getElementById('dailySalesCount').textContent = dailySalesCount;
+            document.getElementById('dailyRevenue').textContent = `Shs ${dailyRevenue.toLocaleString()}`;
+            document.getElementById('dailyItemsSold').textContent = dailyItemsSold;
+            document.getElementById('dailyAvgSale').textContent = `Shs ${Math.round(dailyAvgSale).toLocaleString()}`;
+            
+            // Populate daily sales table
+            const dailySalesTable = document.getElementById('dailySalesTable');
+            dailySalesTable.innerHTML = '';
+            
+            filteredSales.forEach(sale => {
+                const saleDate = new Date(sale.date);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>#${sale.id}</td>
+                    <td>${saleDate.toLocaleString()}</td>
+                    <td>${sale.items.map(item => `${item.name} (${item.quantity})`).join(', ')}</td>
+                    <td>Shs ${sale.total.toLocaleString()}</td>
+                    <td>${sale.payment.method}</td>
+                `;
+                dailySalesTable.appendChild(row);
+            });
+            
+            // Calculate monthly sales (for the selected month)
+            const selectedMonth = monthFilter ? new Date(monthFilter) : new Date();
+            const monthStart = new Date(selectedMonth.getFullYear(), selectedMonth.getMonth(), 1);
+            const monthEnd = new Date(selectedMonth.getFullYear(), selectedMonth.getMonth() + 1, 0, 23, 59, 59);
+            
+            const monthlySales = salesHistory.filter(sale => {
+                const saleDate = new Date(sale.date);
+                return saleDate >= monthStart && saleDate <= monthEnd;
+            });
+            
+            // Group by day for monthly view
+            const salesByDay = {};
+            monthlySales.forEach(sale => {
+                const saleDate = new Date(sale.date);
+                const dateKey = saleDate.toISOString().split('T')[0];
+                
+                if (!salesByDay[dateKey]) {
+                    salesByDay[dateKey] = {
+                        date: saleDate,
+                        sales: [],
+                        total: 0,
+                        itemsSold: 0
+                    };
+                }
+                
+                salesByDay[dateKey].sales.push(sale);
+                salesByDay[dateKey].total += sale.total;
+                salesByDay[dateKey].itemsSold += sale.items.reduce((sum, item) => sum + item.quantity, 0);
+            });
+            
+            // Calculate monthly statistics
+            const monthlySalesCount = monthlySales.length;
+            const monthlyRevenue = monthlySales.reduce((sum, sale) => sum + sale.total, 0);
+            const monthlyItemsSold = monthlySales.reduce((sum, sale) => 
+                sum + sale.items.reduce((itemSum, item) => itemSum + item.quantity, 0), 0);
+            const monthlyAvgSale = monthlySalesCount > 0 ? monthlyRevenue / monthlySalesCount : 0;
+            
+            document.getElementById('monthlySalesCount').textContent = monthlySalesCount;
+            document.getElementById('monthlyRevenue').textContent = `Shs ${monthlyRevenue.toLocaleString()}`;
+            document.getElementById('monthlyItemsSold').textContent = monthlyItemsSold;
+            document.getElementById('monthlyAvgSale').textContent = `Shs ${Math.round(monthlyAvgSale).toLocaleString()}`;
+            
+            // Populate monthly sales table
+            const monthlySalesTable = document.getElementById('monthlySalesTable');
+            monthlySalesTable.innerHTML = '';
+            
+            Object.values(salesByDay).forEach(daySales => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${daySales.date.toLocaleDateString()}</td>
+                    <td>${daySales.sales.length}</td>
+                    <td>${daySales.itemsSold}</td>
+                    <td>Shs ${daySales.total.toLocaleString()}</td>
+                    <td>Shs ${Math.round(daySales.total / daySales.sales.length).toLocaleString()}</td>
+                `;
+                monthlySalesTable.appendChild(row);
+            });
+            
+            // Calculate yearly sales (for the selected year)
+            const yearStart = new Date(yearFilter, 0, 1);
+            const yearEnd = new Date(yearFilter, 11, 31, 23, 59, 59);
+            
+            const yearlySales = salesHistory.filter(sale => {
+                const saleDate = new Date(sale.date);
+                return saleDate >= yearStart && saleDate <= yearEnd;
+            });
+            
+            // Group by month for yearly view
+            const salesByMonth = {};
+            yearlySales.forEach(sale => {
+                const saleDate = new Date(sale.date);
+                const monthKey = saleDate.getMonth();
+                
+                if (!salesByMonth[monthKey]) {
+                    salesByMonth[monthKey] = {
+                        month: saleDate,
+                        sales: [],
+                        total: 0,
+                        itemsSold: 0
+                    };
+                }
+                
+                salesByMonth[monthKey].sales.push(sale);
+                salesByMonth[monthKey].total += sale.total;
+                salesByMonth[monthKey].itemsSold += sale.items.reduce((sum, item) => sum + item.quantity, 0);
+            });
+            
+            // Calculate yearly statistics
+            const yearlySalesCount = yearlySales.length;
+            const yearlyRevenue = yearlySales.reduce((sum, sale) => sum + sale.total, 0);
+            const yearlyItemsSold = yearlySales.reduce((sum, sale) => 
+                sum + sale.items.reduce((itemSum, item) => itemSum + item.quantity, 0), 0);
+            const yearlyAvgSale = yearlySalesCount > 0 ? yearlyRevenue / yearlySalesCount : 0;
+            
+            document.getElementById('yearlySalesCount').textContent = yearlySalesCount;
+            document.getElementById('yearlyRevenue').textContent = `Shs ${yearlyRevenue.toLocaleString()}`;
+            document.getElementById('yearlyItemsSold').textContent = yearlyItemsSold;
+            document.getElementById('yearlyAvgSale').textContent = `Shs ${Math.round(yearlyAvgSale).toLocaleString()}`;
+            
+            // Populate yearly sales table
+            const yearlySalesTable = document.getElementById('yearlySalesTable');
+            yearlySalesTable.innerHTML = '';
+            
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            Object.values(salesByMonth).forEach(monthSales => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${monthNames[monthSales.month.getMonth()]} ${monthSales.month.getFullYear()}</td>
+                    <td>${monthSales.sales.length}</td>
+                    <td>${monthSales.itemsSold}</td>
+                    <td>Shs ${monthSales.total.toLocaleString()}</td>
+                    <td>Shs ${Math.round(monthSales.total / monthSales.sales.length).toLocaleString()}</td>
+                `;
+                yearlySalesTable.appendChild(row);
+            });
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
